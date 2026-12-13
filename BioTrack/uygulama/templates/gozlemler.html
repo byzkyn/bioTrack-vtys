@@ -1,0 +1,28 @@
+{% extends "taban.html" %}
+{% block baslik %}Gözlemler | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bitki Gözlemleri</h1>
+<p class="not">Yeni gözlem ekleme işlemi PostgreSQL'deki <b>fn_gozlem_ekle</b> fonksiyonuyla yapılır. Gelecek tarihli kayıtlar ve hatalı koordinatlar kabul edilmez.</p>
+<h2>Yeni gözlem ekle</h2>
+<form class="panel" method="post" action="{{ url_for('gozlem_ekle') }}">
+  <div class="form-grid">
+    <div><label>Bitki türü *</label><select name="tur_id" required>{% for t in turler %}<option value="{{ t.tur_id }}">{{ t.bilimsel_ad }}{% if t.turkce_ad %} – {{ t.turkce_ad }}{% endif %}</option>{% endfor %}</select></div>
+    <div><label>Gözlemci *</label><select name="gozlemci_id" required>{% for k in gozlemciler %}<option value="{{ k.kisi_id }}">{{ k.ad_soyad }}</option>{% endfor %}</select></div>
+    <div><label>Gözlem alanı *</label><select name="alan_id" required>{% for a in alanlar %}<option value="{{ a.alan_id }}">{{ a.ad }} ({{ a.il }})</option>{% endfor %}</select></div>
+    <div><label>Gözlem tarihi *</label><input type="date" name="tarih" required></div>
+    <div><label>Birey sayısı *</label><input type="number" name="birey_sayisi" min="1" required></div>
+    <div><label>Enlem (isteğe bağlı)</label><input name="enlem" placeholder="Örn. 40.756000"></div>
+    <div><label>Boylam (isteğe bağlı)</label><input name="boylam" placeholder="Örn. 30.394000"></div>
+    <div><label>Açıklama</label><input name="aciklama"></div>
+  </div><p><button type="submit">Gözlem ekle</button></p>
+</form>
+<h2>Gözlem kayıtları ({{ gozlem_listesi|length }})</h2>
+<div class="table-wrap"><table>
+<tr><th>No</th><th>Tür</th><th>Gözlemci</th><th>Alan</th><th>Tarih</th><th>Birey</th><th>Durum</th><th>İşlem</th></tr>
+{% for g in gozlem_listesi %}<tr>
+<td>{{ g.gozlem_id }}</td><td><i>{{ g.bilimsel_ad }}</i><br>{{ g.turkce_ad or '' }}</td><td>{{ g.gozlemci }}</td><td>{{ g.alan }} ({{ g.il }})</td><td>{{ g.tarih }}</td><td>{{ g.birey_sayisi }}</td>
+<td><span class="status {{ g.durum }}">{{ g.durum|replace('_',' ') }}</span></td>
+<td><div class="actions"><a class="btn small" href="{{ url_for('gozlem_detay', gozlem_id=g.gozlem_id) }}">Düzenle / Fotoğraf</a><form method="post" action="{{ url_for('gozlem_sil', gozlem_id=g.gozlem_id) }}" onsubmit="return confirm('Bu gözlemi silmek istiyor musunuz?');"><button class="danger small">Sil</button></form></div></td>
+</tr>{% else %}<tr><td colspan="8">Gözlem kaydı bulunamadı.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

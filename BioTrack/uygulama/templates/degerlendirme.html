@@ -1,0 +1,19 @@
+{% extends "taban.html" %}
+{% block baslik %}Uzman Değerlendirmesi | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Uzman Değerlendirmesi</h1>
+<p class="not">Form PostgreSQL'deki <b>fn_gozlem_degerlendir</b> fonksiyonunu çağırır. Uzman kendi oluşturduğu gözlemi değerlendiremez.</p>
+<form class="panel" method="post" action="{{ url_for('degerlendir') }}">
+  <div class="form-grid">
+    <div><label>Gözlem *</label><select name="gozlem_id" required>{% for g in gozlem_listesi %}<option value="{{ g.gozlem_id }}">#{{ g.gozlem_id }} – {{ g.bilimsel_ad }} / {{ g.gozlemci }} / {{ g.durum|replace('_',' ') }}</option>{% endfor %}</select></div>
+    <div><label>Uzman *</label><select name="uzman_id" required>{% for u in uzmanlar %}<option value="{{ u.kisi_id }}">{{ u.ad_soyad }}</option>{% endfor %}</select></div>
+    <div><label>Karar *</label><select name="karar" required><option value="onaylandi">Onaylandı</option><option value="reddedildi">Reddedildi</option><option value="yeniden_inceleme">Yeniden inceleme</option></select></div>
+    <div><label>Açıklama</label><input name="aciklama"></div>
+  </div><p><button type="submit">Değerlendirmeyi kaydet</button></p>
+</form>
+<h2>Gözlem durumları</h2>
+<div class="table-wrap"><table><tr><th>No</th><th>Tür</th><th>Gözlemci</th><th>Tarih</th><th>Durum</th><th>Uzman</th></tr>
+{% for g in gozlem_listesi %}<tr><td>{{ g.gozlem_id }}</td><td><i>{{ g.bilimsel_ad }}</i></td><td>{{ g.gozlemci }}</td><td>{{ g.tarih }}</td><td><span class="status {{ g.durum }}">{{ g.durum|replace('_',' ') }}</span></td><td>{{ g.uzman or '-' }}</td></tr>
+{% else %}<tr><td colspan="6">Gözlem bulunamadı.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "taban.html" %}
+{% block baslik %}Tür Güncelle | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bitki Türünü Güncelle</h1>
+<p><a href="{{ url_for('turler') }}">← Tür listesine dön</a></p>
+<form class="panel" method="post">
+  <div class="form-grid">
+    <div><label>Bilimsel ad *</label><input name="bilimsel_ad" value="{{ tur.bilimsel_ad }}" required maxlength="150"></div>
+    <div><label>Türkçe ad</label><input name="turkce_ad" value="{{ tur.turkce_ad or '' }}" maxlength="150"></div>
+    <div><label>Cins</label><select name="cins_id">{% for c in cinsler %}<option value="{{ c.cins_id }}" {% if c.cins_id == tur.cins_id %}selected{% endif %}>{{ c.bilimsel_ad }} ({{ c.familya_adi }})</option>{% endfor %}</select></div>
+    <div><label>Koruma durumu</label><select name="koruma_durumu_id">{% for k in koruma_listesi %}<option value="{{ k.koruma_durumu_id }}" {% if k.koruma_durumu_id == tur.koruma_durumu_id %}selected{% endif %}>{{ k.kod }} – {{ k.aciklama }}</option>{% endfor %}</select></div>
+    <div><label>Endemik mi?</label><select name="endemik_mi"><option value="off" {% if not tur.endemik_mi %}selected{% endif %}>Hayır</option><option value="on" {% if tur.endemik_mi %}selected{% endif %}>Evet</option></select></div>
+    <div><label>Açıklama</label><textarea name="aciklama">{{ tur.aciklama or '' }}</textarea></div>
+  </div><p><button type="submit">Değişiklikleri kaydet</button> <a class="btn secondary" href="{{ url_for('turler') }}">İptal</a></p>
+</form>
+{% endblock %}

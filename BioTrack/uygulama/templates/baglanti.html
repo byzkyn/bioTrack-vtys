@@ -1,0 +1,10 @@
+{% extends "taban.html" %}
+{% block baslik %}Bağlantı Kontrolü | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Veritabanı Bağlantısı</h1>
+<div class="panel">
+  <p><b>Bağlantı durumu:</b> <span class="status onaylandi">Başarılı</span></p>
+  <p><b>Veritabanı:</b> {{ veritabani }}</p>
+  <p><b>Kayıtlı bitki türü sayısı:</b> {{ tur_sayisi }}</p>
+</div>
+{% endblock %}

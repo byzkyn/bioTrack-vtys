@@ -1,0 +1,24 @@
+{% extends "taban.html" %}
+{% block baslik %}Ana Sayfa | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bitki Biyoçeşitliliği Yönetim Paneli</h1>
+<p class="muted">Bitki türlerini, saha gözlemlerini, uzman değerlendirmelerini ve koruma çalışmalarını tek bir yerden takip edin.</p>
+<div class="cards">
+  <div class="card"><strong>{{ ozet.tur_sayisi }}</strong>Bitki türü</div>
+  <div class="card"><strong>{{ ozet.gozlem_sayisi }}</strong>Gözlem kaydı</div>
+  <div class="card"><strong>{{ ozet.bekleyen_sayisi }}</strong>Değerlendirme bekliyor</div>
+  <div class="card"><strong>{{ ozet.yeniden_sayisi }}</strong>Yeniden incelemede</div>
+  <div class="card"><strong>{{ ozet.faaliyet_sayisi }}</strong>Koruma faaliyeti</div>
+</div>
+<h2>Uygulama modülleri</h2>
+<div class="table-wrap"><table>
+<tr><th>Modül</th><th>İşlemler</th><th>Veritabanı fonksiyonu</th></tr>
+<tr><td><a href="{{ url_for('tur_ara') }}">Tür Arama</a></td><td>Bilimsel ad, familya ve koruma durumuna göre arama</td><td>fn_tur_ara</td></tr>
+<tr><td><a href="{{ url_for('turler') }}">Tür Yönetimi</a></td><td>Ekleme, güncelleme, silme</td><td>Tablo işlemleri</td></tr>
+<tr><td><a href="{{ url_for('gozlemler') }}">Gözlem Yönetimi</a></td><td>Ekleme, güncelleme, silme, fotoğraf</td><td>fn_gozlem_ekle</td></tr>
+<tr><td><a href="{{ url_for('degerlendirme') }}">Uzman Değerlendirmesi</a></td><td>Onaylama, reddetme, yeniden inceleme</td><td>fn_gozlem_degerlendir</td></tr>
+<tr><td><a href="{{ url_for('alan_raporu') }}">Alan Raporu</a></td><td>Onaylanmış gözlemlerden çeşitlilik özeti</td><td>fn_alan_tur_ozeti</td></tr>
+<tr><td><a href="{{ url_for('gecmis') }}">İşlem Geçmişi</a></td><td>Güncelleme ve silme kayıtlarını görüntüleme</td><td>Tetikleyiciler</td></tr>
+</table></div>
+<div class="panel"><b>Veritabanı bağlantısı:</b> <a href="{{ url_for('baglanti_kontrol') }}">Bağlantı bilgilerini kontrol et</a></div>
+{% endblock %}

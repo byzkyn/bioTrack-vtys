@@ -1,0 +1,34 @@
+{% extends "taban.html" %}
+{% block baslik %}Gözlem #{{ g.gozlem_id }} | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Gözlem #{{ g.gozlem_id }} – Düzenle</h1>
+<p><a href="{{ url_for('gozlemler') }}">← Gözlem listesine dön</a></p>
+<div class="panel">
+  <b>Değerlendirme durumu:</b>
+  {% if degerlendirme %}<span class="status {{ degerlendirme.karar }}">{{ degerlendirme.karar|replace('_',' ') }}</span> · Uzman: {{ degerlendirme.uzman }}{% if degerlendirme.aciklama %}<p class="not">{{ degerlendirme.aciklama }}</p>{% endif %}
+  {% else %}<span class="status bekliyor">bekliyor</span> · Henüz değerlendirme kaydı yok.{% endif %}
+  <p class="not">Tür, gözlemci, alan, tarih, birey sayısı, koordinat veya açıklama değişirse mevcut değerlendirme yeniden incelemeye alınır. Fotoğraf ekleme/silme işlemi de aynı sonucu doğurur.</p>
+</div>
+<h2>Gözlem bilgilerini güncelle</h2>
+<form class="panel" method="post" action="{{ url_for('gozlem_guncelle', gozlem_id=g.gozlem_id) }}">
+  <div class="form-grid">
+    <div><label>Bitki türü</label><select name="tur_id">{% for t in turler %}<option value="{{ t.tur_id }}" {% if t.tur_id == g.tur_id %}selected{% endif %}>{{ t.bilimsel_ad }}</option>{% endfor %}</select></div>
+    <div><label>Gözlemci</label><select name="gozlemci_id">{% for k in gozlemciler %}<option value="{{ k.kisi_id }}" {% if k.kisi_id == g.gozlemci_id %}selected{% endif %}>{{ k.ad_soyad }}</option>{% endfor %}</select></div>
+    <div><label>Gözlem alanı</label><select name="alan_id">{% for a in alanlar %}<option value="{{ a.alan_id }}" {% if a.alan_id == g.alan_id %}selected{% endif %}>{{ a.ad }} ({{ a.il }})</option>{% endfor %}</select></div>
+    <div><label>Tarih</label><input type="date" name="tarih" value="{{ g.tarih }}" required></div>
+    <div><label>Birey sayısı</label><input type="number" name="birey_sayisi" min="1" value="{{ g.birey_sayisi }}" required></div>
+    <div><label>Enlem</label><input name="enlem" value="{{ g.enlem if g.enlem is not none else '' }}"></div>
+    <div><label>Boylam</label><input name="boylam" value="{{ g.boylam if g.boylam is not none else '' }}"></div>
+    <div><label>Açıklama</label><textarea name="aciklama">{{ g.aciklama or '' }}</textarea></div>
+  </div><p><button type="submit">Gözlemi güncelle</button></p>
+</form>
+<h2>Fotoğraflar ({{ fotograflar|length }})</h2>
+<div class="table-wrap"><table><tr><th>No</th><th>Dosya yolu</th><th>Açıklama</th><th>İşlem</th></tr>
+{% for f in fotograflar %}<tr><td>{{ f.fotograf_id }}</td><td>{{ f.dosya_yolu }}</td><td>{{ f.aciklama or '-' }}</td><td><form method="post" action="{{ url_for('foto_sil', gozlem_id=g.gozlem_id, fotograf_id=f.fotograf_id) }}"><button class="danger small">Sil</button></form></td></tr>
+{% else %}<tr><td colspan="4">Bu gözleme ait fotoğraf kaydı yok.</td></tr>{% endfor %}
+</table></div>
+<form class="panel" method="post" action="{{ url_for('foto_ekle', gozlem_id=g.gozlem_id) }}">
+  <h3>Fotoğraf kaydı ekle</h3><div class="form-grid"><div><label>Dosya yolu *</label><input name="dosya_yolu" placeholder="uploads/ornek.jpg" required></div><div><label>Açıklama</label><input name="aciklama"></div></div><p><button type="submit">Fotoğraf ekle</button></p>
+  <p class="not">Bu modül fotoğraf dosyasını sunucuya yüklemez; veritabanında fotoğrafın yolunu ve açıklamasını saklar.</p>
+</form>
+{% endblock %}

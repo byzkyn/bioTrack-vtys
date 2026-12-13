@@ -1,0 +1,10 @@
+{% extends "taban.html" %}
+{% block baslik %}İşlem Geçmişi | BioTrack{% endblock %}
+{% block icerik %}
+<h1>İşlem Geçmişi</h1>
+<p class="not">Tetikleyiciler tarafından kaydedilen gözlem güncelleme/silme ve bitki türü koruma durumu değişiklikleri burada görüntülenir.</p>
+<div class="table-wrap"><table><tr><th>No</th><th>Tablo</th><th>Kayıt</th><th>İşlem</th><th>Eski veri</th><th>Yeni veri</th><th>Veritabanı rolü</th><th>Zaman</th></tr>
+{% for k in kayitlar %}<tr><td>{{ k.log_id }}</td><td>{{ k.tablo_adi }}</td><td>{{ k.kayit_id }}</td><td>{{ k.islem }}</td><td><code>{{ k.eski_veri or '-' }}</code></td><td><code>{{ k.yeni_veri or '-' }}</code></td><td>{{ k.islem_zamani }}</td></tr>
+{% else %}<tr><td colspan="8">Henüz işlem geçmişi kaydı bulunmuyor.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

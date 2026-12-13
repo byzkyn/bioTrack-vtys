@@ -1,0 +1,27 @@
+{% extends "taban.html" %}
+{% block baslik %}Tür Yönetimi | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bitki Türü Yönetimi</h1>
+<p class="not">Bu ekranda bitki türü ekleyebilir, bilgilerini güncelleyebilir ve ilişkili kaydı bulunmayan türleri silebilirsiniz. Koruma durumu değişiklikleri işlem geçmişine kaydedilir.</p>
+<h2>Yeni bitki türü ekle</h2>
+<form class="panel" method="post" action="{{ url_for('tur_ekle') }}">
+  <div class="form-grid">
+    <div><label>Bilimsel ad *</label><input name="bilimsel_ad" required maxlength="150"></div>
+    <div><label>Türkçe ad</label><input name="turkce_ad" maxlength="150"></div>
+    <div><label>Cins *</label><select name="cins_id" required>{% for c in cinsler %}<option value="{{ c.cins_id }}">{{ c.bilimsel_ad }} ({{ c.familya_adi }})</option>{% endfor %}</select></div>
+    <div><label>Koruma durumu *</label><select name="koruma_durumu_id" required>{% for k in koruma_listesi %}<option value="{{ k.koruma_durumu_id }}">{{ k.kod }} – {{ k.aciklama }}</option>{% endfor %}</select></div>
+    <div><label>Endemik mi?</label><select name="endemik_mi"><option value="off">Hayır</option><option value="on">Evet</option></select></div>
+    <div><label>Açıklama</label><input name="aciklama"></div>
+  </div><p><button type="submit">Bitki türü ekle</button></p>
+</form>
+<h2>Kayıtlı bitki türleri ({{ tur_listesi|length }})</h2>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Bilimsel ad</th><th>Türkçe ad</th><th>Familya / Cins</th><th>Koruma</th><th>Gözlem</th><th>Faaliyet</th><th>İşlemler</th></tr>
+{% for t in tur_listesi %}<tr>
+<td>{{ t.tur_id }}</td><td><i>{{ t.bilimsel_ad }}</i>{% if t.endemik_mi %}<br><span class="not">Endemik</span>{% endif %}</td><td>{{ t.turkce_ad or '-' }}</td>
+<td>{{ t.familya_adi }}<br>{{ t.cins_adi }}</td><td>{{ t.koruma_kodu }}</td><td>{{ t.gozlem_sayisi }}</td><td>{{ t.faaliyet_sayisi }}</td>
+<td><div class="actions"><a class="btn small" href="{{ url_for('tur_duzenle', tur_id=t.tur_id) }}">Düzenle</a>
+<form method="post" action="{{ url_for('tur_sil', tur_id=t.tur_id) }}" onsubmit="return confirm('Bu bitki türünü silmek istiyor musunuz? İlişkili gözlem/koruma kaydı varsa veritabanı silmeyi engeller.');"><button class="danger small" type="submit">Sil</button></form></div></td>
+</tr>{% else %}<tr><td colspan="8">Kayıt bulunamadı.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

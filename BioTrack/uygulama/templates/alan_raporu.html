@@ -1,0 +1,18 @@
+{% extends "taban.html" %}
+{% block baslik %}Alan Raporu | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bölgesel Bitki Çeşitliliği Raporu</h1>
+<p class="not">Rapor, PostgreSQL'deki <b>fn_alan_tur_ozeti</b> fonksiyonunu çağırır ve yalnızca onaylanmış gözlemleri kullanır.</p>
+<form class="panel" method="get" action="{{ url_for('alan_raporu') }}">
+  <div class="form-grid"><div><label>Gözlem alanı</label><select name="alan_id" required><option value="">Alan seçin</option>{% for a in alanlar %}<option value="{{ a.alan_id }}" {% if a.alan_id|string == alan_id %}selected{% endif %}>{{ a.ad }} ({{ a.il }})</option>{% endfor %}</select></div></div>
+  <p><button type="submit">Raporu getir</button></p>
+</form>
+{% if sonuclar is not none %}
+<h2>{{ secilen_alan.ad if secilen_alan else 'Seçilen alan' }} – Onaylanmış gözlemler ({{ sonuclar|length }})</h2>
+<div class="table-wrap"><table><tr><th>Tür</th><th>Türkçe ad</th><th>Gözlem sayısı</th><th>Bildirilen birey sayısı toplamı</th><th>Son gözlem tarihi</th></tr>
+{% for s in sonuclar %}<tr><td><i>{{ s.bilimsel_ad }}</i></td><td>{{ s.turkce_ad or '-' }}</td><td>{{ s.gozlem_sayisi }}</td><td>{{ s.bildirilen_birey_sayisi_toplami }}</td><td>{{ s.son_gozlem_tarihi }}</td></tr>
+{% else %}<tr><td colspan="5">Bu alanda onaylanmış gözlem bulunmuyor.</td></tr>{% endfor %}
+</table></div>
+<p class="not">Bildirilen birey sayısı toplamı, gözlem kayıtlarında girilmiş sayıların toplamıdır; aynı birey farklı tarihlerde tekrar sayılmış olabileceği için kesin popülasyon büyüklüğü değildir.</p>
+{% endif %}
+{% endblock %}

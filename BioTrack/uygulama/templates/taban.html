@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}BioTrack{% endblock %}</title>
+  <style>
+    :root { --green:#245c3b; --green2:#347a50; --bg:#f4f7f2; --line:#d9e2d8; --text:#243128; --muted:#65736a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text); }
+    header { background:linear-gradient(110deg,var(--green),#39774d); color:#fff; padding:18px max(20px,calc((100% - 1180px)/2)); }
+    header .brand { font-size:20px; font-weight:700; letter-spacing:.2px; }
+    header .sub { font-size:12px; opacity:.86; margin-top:5px; }
+    nav { background:#19462c; padding:0 max(20px,calc((100% - 1180px)/2)); display:flex; flex-wrap:wrap; gap:2px; }
+    nav a { color:#fff; text-decoration:none; padding:13px 12px; font-size:13px; }
+    nav a:hover, nav a.aktif { background:#2c6842; }
+    main { max-width:1180px; margin:24px auto; padding:0 18px 40px; }
+    h1 { color:var(--green); font-size:25px; margin:0 0 8px; }
+    h2 { color:var(--green); font-size:18px; margin:26px 0 9px; }
+    p { line-height:1.55; }
+    .muted,.not { color:var(--muted); font-size:13px; line-height:1.5; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; margin:18px 0 24px; }
+    .card,.panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; box-shadow:0 2px 8px #16361a0b; }
+    .card strong { display:block; font-size:29px; color:var(--green); margin-bottom:5px; }
+    .panel { margin:12px 0; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:12px; }
+    label { display:block; font-size:13px; color:#435348; margin-bottom:5px; }
+    input,select,textarea { width:100%; border:1px solid #cbd7cc; border-radius:6px; padding:9px 10px; background:#fff; color:var(--text); font:inherit; font-size:14px; }
+    input[type=checkbox] { width:auto; }
+    textarea { min-height:75px; resize:vertical; }
+    button,.btn { display:inline-block; border:0; border-radius:6px; padding:9px 14px; background:var(--green2); color:white; text-decoration:none; cursor:pointer; font-size:13px; }
+    button:hover,.btn:hover { background:var(--green); }
+    .btn.secondary,button.secondary { background:#62746a; }
+    .btn.danger,button.danger { background:#a33b35; }
+    .btn.small,button.small { padding:6px 9px; font-size:12px; }
+    .actions { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+    .table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
+    table { width:100%; border-collapse:collapse; min-width:650px; }
+    th,td { padding:10px 11px; text-align:left; border-bottom:1px solid #e7ede7; font-size:13px; vertical-align:top; }
+    th { background:#eaf1e8; color:#31583b; font-weight:700; white-space:nowrap; }
+    tr:last-child td { border-bottom:0; }
+    .flash { padding:11px 14px; border-radius:7px; margin-bottom:12px; font-size:13px; }
+    .flash.basarili { background:#e2f2e5; border:1px solid #b8d9bf; color:#205d32; }
+    .flash.hata { background:#fae7e5; border:1px solid #e8b9b4; color:#832b24; }
+    .status { display:inline-block; padding:4px 8px; border-radius:20px; font-size:11px; white-space:nowrap; background:#edf0ed; }
+    .status.bekliyor { background:#fff1c9; }
+    .status.onaylandi { background:#dff1e2; }
+    .status.reddedildi { background:#f7dfdf; }
+    .status.yeniden_inceleme { background:#e1eaf8; }
+    .inline-form { display:inline-flex; gap:5px; align-items:center; }
+    .inline-form select { min-width:110px; width:auto; }
+    code { overflow-wrap:anywhere; font-size:12px; }
+    footer { max-width:1180px; margin:0 auto; padding:0 18px 28px; color:#78847b; font-size:11px; }
+    @media(max-width:650px) { header { padding:16px 18px; } nav { padding:0 10px; } nav a { padding:11px 8px; font-size:12px; } main { margin-top:18px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">🌿 BioTrack</div>
+  <div class="sub">Bitki Biyoçeşitliliği Gözlem ve Koruma Yönetim Sistemi</div>
+</header>
+<nav>
+  <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a>
+  <a href="{{ url_for('tur_ara') }}">Tür Arama</a>
+  <a href="{{ url_for('turler') }}">Tür Yönetimi</a>
+  <a href="{{ url_for('gozlemler') }}">Gözlemler</a>
+  <a href="{{ url_for('degerlendirme') }}">Uzman Değerlendirmesi</a>
+  <a href="{{ url_for('alan_raporu') }}">Alan Raporu</a>
+  <a href="{{ url_for('gecmis') }}">İşlem Geçmişi</a>
+</nav>
+<main>
+  {% with mesajlar = get_flashed_messages(with_categories=true) %}
+    {% for kategori, mesaj in mesajlar %}<div class="flash {{ kategori }}">{{ mesaj }}</div>{% endfor %}
+  {% endwith %}
+  {% block icerik %}{% endblock %}
+</main>
+<footer>PostgreSQL · Flask · Database-First</footer>
+</body>
+</html>

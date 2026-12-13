@@ -1,0 +1,19 @@
+{% extends "taban.html" %}
+{% block baslik %}Tür Arama | BioTrack{% endblock %}
+{% block icerik %}
+<h1>Bitki Türü Arama</h1>
+<p class="not">Arama, PostgreSQL'deki <b>fn_tur_ara</b> fonksiyonunu kullanır. Filtreleri boş bırakırsanız tüm türler listelenir.</p>
+<form class="panel" method="get" action="{{ url_for('tur_ara') }}">
+  <div class="form-grid">
+    <div><label>Bilimsel veya Türkçe ad</label><input name="ad" value="{{ ad }}" placeholder="Örn. Rosa veya Kuşburnu"></div>
+    <div><label>Familya</label><select name="familya_id"><option value="">Tüm familyalar</option>{% for f in familyalar %}<option value="{{ f.familya_id }}" {% if familya_id|string == f.familya_id|string %}selected{% endif %}>{{ f.bilimsel_ad }}</option>{% endfor %}</select></div>
+    <div><label>Koruma kategorisi</label><select name="koruma"><option value="">Tüm kategoriler</option>{% for k in koruma_listesi %}<option value="{{ k.kod }}" {% if k.kod == koruma %}selected{% endif %}>{{ k.kod }} – {{ k.aciklama }}</option>{% endfor %}</select></div>
+  </div><p><button type="submit">Ara</button> <a class="btn secondary" href="{{ url_for('tur_ara') }}">Filtreleri temizle</a></p>
+</form>
+<h2>Arama sonuçları ({{ sonuclar|length }})</h2>
+<div class="table-wrap"><table>
+<tr><th>Tür ID</th><th>Bilimsel ad</th><th>Türkçe ad</th><th>Familya</th><th>Koruma kodu</th><th>Endemik</th></tr>
+{% for s in sonuclar %}<tr><td>{{ s.tur_id }}</td><td><i>{{ s.bilimsel_ad }}</i></td><td>{{ s.turkce_ad or '-' }}</td><td>{{ s.familya_ad }}</td><td>{{ s.koruma_kodu }}</td><td>{{ 'Evet' if s.endemik_mi else 'Hayır' }}</td></tr>
+{% else %}<tr><td colspan="6">Bu ölçütlere uygun bitki türü bulunamadı.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
