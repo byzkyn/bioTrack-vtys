@@ -1,10 +1,6 @@
 # BSM 211 - Veritabanı Yönetim Sistemleri
 # Bitki Biyoçeşitliliği Gözlem ve Koruma Yönetim Sistemi (BioTrack)
 #
-# Bu uygulama PostgreSQL'de hazır duran veritabanına bağlanır (Database-First).
-# Tabloları ve fonksiyonları veritabanında oluşturduk, burada sadece kullanıyoruz.
-#
-# Çalıştırmak için:  python app.py   ->  tarayıcıda http://127.0.0.1:5000
 
 import os
 from pathlib import Path
@@ -24,8 +20,6 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY", "yerel-bio-track-anahtari")
 
 # ---------------------------------------------------------------
 # VERİTABANI BAĞLANTI BİLGİLERİ
-# Varsayılan veritabanı, daha önce kurduğumuz bitki_biyocesitliligi'dir.
-# Parolayı uygulama klasöründeki .env dosyasına yaz.
 # ---------------------------------------------------------------
 SUNUCU = os.getenv("DB_HOST", "localhost")
 PORT = int(os.getenv("DB_PORT", "5432"))
